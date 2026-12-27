@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#071115" />
+  <meta name="description" content="Neon Coast — a little open-world night drive. Find the signal. Own the night." />
+  <title>NEON COAST — Midnight Run</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="game" aria-label="Neon Coast driving game"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Neon Coast home"><span class="brand-mark">N<span>✳</span></span><span class="brand-name">NEON<span>COAST</span></span></a>
+      <div class="top-center"><span class="live-dot"></span><span id="district">SOUTH BEACH · 01:24 AM</span></div>
+      <div class="top-actions"><button class="icon-btn" id="soundBtn" aria-label="Toggle sound" title="Toggle sound">♪</button><button class="icon-btn" id="mapBtn" aria-label="Toggle map" title="Toggle map">⌖</button><button class="icon-btn pause-btn" id="pauseBtn" aria-label="Pause game" title="Pause">Ⅱ</button></div>
+    </header>
+    <section class="mission-card" id="missionCard" aria-live="polite">
+      <div class="mission-kicker"><span class="mission-star">✳</span> NIGHT SHIFT <span class="mission-divider"></span><span id="missionState">ACTIVE</span></div>
+      <div class="mission-title" id="missionTitle">Ghost in the grid</div>
+      <div class="mission-copy" id="missionCopy">Track down the signal fragments.<br>Someone really doesn't want them found.</div>
+      <div class="mission-progress"><div class="progress-track"><i id="progressFill"></i></div><span id="progressLabel">00 / 04</span></div>
+      <div class="mission-reward"><span>✦</span> <b>+2,400</b> <span>CR</span><span class="reward-tag">REWARD</span></div>
+    </section>
+    <aside class="minimap-card" id="minimapCard">
+      <div class="minimap-head"><span>CITY GRID</span><span class="map-live"><i></i> LIVE</span></div>
+      <canvas id="minimap" width="180" height="180" aria-label="City map"></canvas>
+      <div class="map-footer"><span><i class="legend-player"></i> YOU</span><span><i class="legend-target"></i> SIGNAL</span></div>
+    </aside>
+    <div class="bottom-hud">
+      <div class="vehicle-readout"><div class="vehicle-icon">↗</div><div><div class="vehicle-name">VORTEX GT</div><div class="vehicle-meta"><span class="engine-dot"></span> ELECTRIC · AWD</div></div></div>
+      <div class="speed-wrap"><div class="speed-value"><span id="speed">000</span><small>KM/H</small></div><div class="speed-track"><i id="speedFill"></i></div></div>
+      <div class="cash-readout"><div class="cash-label">AVAILABLE CREDITS</div><div class="cash-value"><span>¢</span><b id="credits">8,650</b></div></div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="touch-controls" aria-label="Touch driving controls">
+      <div class="touch-steer"><button data-control="left" aria-label="Steer left">‹</button><button data-control="right" aria-label="Steer right">›</button></div>
+      <div class="touch-pedals"><button data-control="brake" aria-label="Brake">BRAKE</button><button class="accelerate" data-control="accelerate" aria-label="Accelerate">GO <span>↗</span></button></div>
+    </div>
+    <section class="overlay intro-overlay" id="intro">
+      <div class="intro-content">
+        <div class="eyebrow"><span class="eyebrow-line"></span> A NEON COAST ORIGINAL <span class="eyebrow-line"></span></div>
+        <div class="title-wrap"><h1>THE CITY<br><em>NEVER</em> <span>SLEEPS.</span></h1><div class="title-spark">✳</div></div>
+        <p class="intro-copy">One car. One city. One signal that could change everything.<br>Take the long way home.</p>
+        <button class="start-btn" id="startBtn"><span>START YOUR NIGHT</span><b>↗</b></button>
+        <div class="intro-note"><span>⏵</span> BEST EXPERIENCED WITH SOUND <i></i> NO LOADING. JUST DRIVE.</div>
+      </div>
+      <div class="intro-side"><div class="side-line"></div><span>38° 21' N&nbsp; / &nbsp;120° 12' W</span></div>
+      <div class="version-label">NC—001 &nbsp;·&nbsp; BUILD 06.26</div>
+    </section>
+    <section class="overlay pause-overlay hidden" id="pauseOverlay">
+      <div class="pause-panel"><div class="eyebrow"><span class="eyebrow-line"></span> TAKE A BREATH</div><h2>PAUSED<span>.</span></h2><p>The city can wait.</p><button class="start-btn resume-btn" id="resumeBtn"><span>BACK TO THE ROAD</span><b>↗</b></button><div class="pause-controls">WASD / ARROWS <i>DRIVE</i> &nbsp;·&nbsp; SPACE <i>HANDBRAKE</i> &nbsp;·&nbsp; M <i>MAP</i></div></div>
+    </section>
+    <section class="overlay win-overlay hidden" id="winOverlay">
+      <div class="pause-panel win-panel"><div class="eyebrow"><span class="eyebrow-line"></span> SIGNAL SECURED</div><h2>WELL<br><em>PLAYED</em><span>.</span></h2><p>You found every fragment. The coast is yours tonight.</p><div class="win-reward">✦ &nbsp; +2,400 CREDITS</div><button class="start-btn" id="againBtn"><span>DRIVE AGAIN</span><b>↗</b></button></div>
+    </section>
+    <div class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <span>DRIVE</span><i></i><kbd>SPACE</kbd> <span>HANDBRAKE</span></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
