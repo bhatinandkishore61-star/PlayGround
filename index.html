@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080d16">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23d9ff36'/%3E%3Ctext x='5' y='29' font-size='27'%3E%E5%A4%9C%3C/text%3E%3C/svg%3E">
+  <title>Midnight Run — Japan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Midnight Run home"><span class="brand-mark">夜</span><span>MIDNIGHT<span class="brand-light">RUN</span><small>JAPAN • 1998</small></span></a>
+      <div class="top-center"><span class="live-dot"></span> TOKYO EXPRESSWAY <i>///</i> NIGHT DRIVE</div>
+      <div class="top-right"><span class="weather-icon">☾</span><span>12° <small>DRY</small></span><span class="divider"></span><span class="sound-toggle" id="soundToggle" title="Toggle sound">♫ <b>SOUND</b></span></div>
+    </header>
+
+    <section class="stage" aria-label="Japan night driving game">
+      <canvas id="game" aria-label="Drive your car through a neon Japanese night highway"></canvas>
+      <div class="stage-vignette"></div>
+      <div class="hud hud-top-left">
+        <div class="eyebrow"><span class="tiny-line"></span> YOUR ROUTE</div>
+        <div class="map-card"><canvas id="map" width="190" height="224" aria-label="Map of Japan with your route"></canvas><div class="map-label tokyo"><span></span>TOKYO</div><div class="map-label osaka"><span></span>OSAKA</div><div class="map-distance"><strong id="routePct">08</strong><small>% COMPLETE</small></div></div>
+      </div>
+      <div class="hud hud-top-right">
+        <div class="eyebrow">PERSONAL BEST <span class="tiny-line"></span></div><div class="best-score"><span>¥</span><b id="best">12,850</b></div>
+        <div class="combo" id="combo"><span>✦</span> CLEAN RUN <b id="comboNum">×1</b></div>
+      </div>
+      <div class="hud hud-bottom-left">
+        <div class="speed-wrap"><div class="speed-main"><span id="speed">084</span><small>KM/H</small></div><div class="speed-sub"><span class="speed-dot"></span><span id="gear">D / 4</span><span class="speed-sep">•</span><span id="boostLabel">BOOST READY</span></div><div class="speed-track"><i id="speedFill"></i></div></div>
+      </div>
+      <div class="hud hud-bottom-right"><div class="score-caption">RUN SCORE</div><div class="score-value" id="score">000000</div><div class="score-line"><span>◈</span> <b id="coins">0</b> TOKYO TOKENS</div></div>
+      <div class="toast" id="toast">NICE DRIFT <span>+250</span></div>
+      <div class="boost-flash" id="boostFlash"></div>
+      <div class="center-message" id="centerMessage"><div class="message-icon">↗</div><span>CRASH!</span><small>GET BACK ON THE ROAD</small></div>
+      <div class="map-controls"><button id="mapToggle" class="icon-button" aria-label="Expand map">⌖</button><span>MAP</span></div>
+      <div class="map-expanded" id="mapExpanded"><div class="expanded-head"><div><span class="eyebrow">THE GOLDEN ROUTE</span><h2>Tokyo to Osaka</h2></div><button id="closeMap" class="icon-button">×</button></div><canvas id="bigMap" width="500" height="540"></canvas><div class="map-legend"><span class="legend-line"></span> YOUR NIGHT RUN <span class="legend-dot"></span> CHECKPOINTS</div></div>
+      <div class="start-overlay" id="startOverlay">
+        <div class="start-content"><div class="edition">JAPAN TOUR <span>01 / 04</span></div><h1>MIDNIGHT<br><em>RUN</em><i>東京</i></h1><p>One night. Two cities. No speed limit.</p><div class="start-meta"><span>◈ TOKYO → OSAKA</span><span>✦ 515 KM</span><span>☾ 00:47 AM</span></div><button class="start-button" id="startButton">START YOUR ENGINE <span>↗</span></button><div class="start-hint">PRESS ENTER TO START</div></div>
+        <div class="start-car-label"><span class="car-label-line"></span><small>01 — YOUR RIDE</small><b id="startCarName">LAMBORGHINI AVENTADOR</b></div>
+      </div>
+    </section>
+
+    <footer class="dashboard">
+      <div class="car-select"><div class="select-head"><span class="eyebrow">CHOOSE YOUR RIDE</span><span class="garage-count"><b id="carNumber">01</b> / 05</span></div><div class="car-list" id="carList">
+        <button class="car-option selected" data-car="0"><span class="car-swatch swatch-lime"></span><span class="car-info"><b>LAMBORGHINI</b><small>AVENTADOR SVJ</small></span><span class="car-arrow">↗</span></button>
+        <button class="car-option" data-car="1"><span class="car-swatch swatch-blue"></span><span class="car-info"><b>BUGATTI</b><small>CHIRON SUPER SPORT</small></span><span class="car-arrow">↗</span></button>
+        <button class="car-option" data-car="2"><span class="car-swatch swatch-red"></span><span class="car-info"><b>FERRARI</b><small>SF90 STRADALE</small></span><span class="car-arrow">↗</span></button>
+        <button class="car-option" data-car="3"><span class="car-swatch swatch-orange"></span><span class="car-info"><b>MCLAREN</b><small>765LT SPIDER</small></span><span class="car-arrow">↗</span></button>
+        <button class="car-option" data-car="4"><span class="car-swatch swatch-white"></span><span class="car-info"><b>PORSCHE</b><small>911 TURBO S</small></span><span class="car-arrow">↗</span></button>
+      </div></div>
+      <div class="dashboard-center"><div class="route-title"><span class="route-dot"></span><span>SHUTO EXPRESSWAY</span><span class="route-slash">/</span><span class="route-dim">BAYSHORE ROUTE</span></div><div class="route-progress"><span>TOKYO</span><div class="progress-track"><i id="progressBar"></i><span class="checkpoint checkpoint-one"></span><span class="checkpoint checkpoint-two"></span><span class="checkpoint checkpoint-three"></span></div><span>OSAKA</span></div><div class="route-note">NIGHT DRIVE <b>•</b> <span id="distance">42.0</span> KM TRAVELLED</div></div>
+      <div class="controls"><div class="control-head"><span class="eyebrow">HOW TO DRIVE</span><span class="mobile-tip">TOUCH TO STEER</span></div><div class="key-help"><span><kbd>←</kbd><kbd>→</kbd> STEER</span><span><kbd>↑</kbd> ACCELERATE</span><span><kbd>SPACE</kbd> NITRO</span></div><div class="touch-controls"><button id="leftTouch" aria-label="Steer left">‹</button><button id="nitroTouch" aria-label="Use nitro">N₂O</button><button id="rightTouch" aria-label="Steer right">›</button></div></div>
+    </footer>
+    <div class="bottom-bar"><span>© 1998 MIDNIGHT MOTOR CLUB</span><span>BUILT FOR THE NIGHT <b>✳</b></span><span>V 1.0.4 <i>•</i> JAPAN</span></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
